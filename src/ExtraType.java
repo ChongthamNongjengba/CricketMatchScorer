@@ -3,5 +3,9 @@ public enum ExtraType {
     WIDE,
     NO_BALL,
     BYE,
-    LEG_BYE
+    LEG_BYE;
+
+    public boolean isLegalDelivery() {
+        return this != WIDE && this != NO_BALL;
+    }
 }

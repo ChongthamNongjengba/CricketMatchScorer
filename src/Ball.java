@@ -1,35 +1,52 @@
 public class Ball {
-    private static int ballCounter = 1;
-
-    private int ballId;
     private int runs;
-    private boolean isWicket;
     private ExtraType extraType;
+    private WicketType wicketType;
 
-    public Ball(int runs, boolean isWicket, ExtraType extraType) {
-        this.ballId = ballCounter++;
+    public Ball(int runs, boolean isExtra, boolean isWicket) {
         this.runs = runs;
-        this.isWicket = isWicket;
-        this.extraType = extraType;
+        this.extraType = isExtra ? ExtraType.WIDE : ExtraType.NONE;
+        this.wicketType = isWicket ? WicketType.BOWLED : WicketType.NONE;
+    }
+
+    public Ball(int runs, ExtraType extraType, WicketType wicketType) {
+        this.runs = runs;
+        this.extraType = (extraType != null) ? extraType : ExtraType.NONE;
+        this.wicketType = (wicketType != null) ? wicketType : WicketType.NONE;
+    }
+
+    public int getRuns() {
+        return runs;
+    }
+
+    public ExtraType getExtraType() {
+        return extraType;
+    }
+
+    public WicketType getWicketType() {
+        return wicketType;
+    }
+
+    public boolean isExtra() {
+        return extraType != ExtraType.NONE;
     }
 
     public boolean isLegalDelivery() {
-        return extraType != ExtraType.WIDE && extraType != ExtraType.NO_BALL;
+        return extraType.isLegalDelivery();
     }
 
-    public int getBallId() { return ballId; }
-    public int getRuns() { return runs; }
-    public boolean isWicket() { return isWicket; }
-    public ExtraType getExtraType() { return extraType; }
-
-    public static int getTotalBallsRecorded() {
-        return ballCounter - 1;
+    public boolean isWicket() {
+        return wicketType != WicketType.NONE;
     }
 
     @Override
     public String toString() {
-        if (isWicket) return "W";
-        if (extraType != ExtraType.NONE) return runs + "(" + extraType + ")";
+        if (isWicket()) {
+            return "W (" + wicketType + ")";
+        }
+        if (isExtra()) {
+            return runs + " (" + extraType + ")";
+        }
         return String.valueOf(runs);
     }
 }

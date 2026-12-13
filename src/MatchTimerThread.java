@@ -1,19 +1,23 @@
 public class MatchTimerThread extends Thread {
+    private volatile boolean running;
     private int elapsedSeconds;
-    private boolean running;
 
     public MatchTimerThread() {
+        super("MatchTimerThread");
+        this.running = false;
         this.elapsedSeconds = 0;
-        this.running = true;
         setDaemon(true);
     }
 
     @Override
     public void run() {
+        running = true;
         while (running) {
             try {
                 Thread.sleep(1000);
-                elapsedSeconds++;
+                if (running) {
+                    elapsedSeconds++;
+                }
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
                 break;
@@ -22,12 +26,21 @@ public class MatchTimerThread extends Thread {
     }
 
     public void stopTimer() {
-        this.running = false;
+        running = false;
+        this.interrupt();
     }
 
-    public String getFormattedDuration() {
-        int mins = elapsedSeconds / 60;
-        int secs = elapsedSeconds % 60;
-        return String.format("%02d:%02d", mins, secs);
+    public int getElapsedSeconds() {
+        return elapsedSeconds;
+    }
+
+    public boolean isRunning() {
+        return running;
+    }
+
+    public String getFormattedTime() {
+        int minutes = elapsedSeconds / 60;
+        int seconds = elapsedSeconds % 60;
+        return String.format("%02d:%02d", minutes, seconds);
     }
 }

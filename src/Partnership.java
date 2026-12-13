@@ -11,21 +11,40 @@ public class Partnership {
         this.balls = 0;
     }
 
-    public void addBall(int runsScored, boolean isLegalDelivery) {
+    public void addDelivery(int runsScored, boolean isLegalDelivery) {
         this.runs += runsScored;
         if (isLegalDelivery) {
             this.balls++;
         }
     }
 
-    public Player getBatter1() { return batter1; }
-    public Player getBatter2() { return batter2; }
-    public int getRuns() { return runs; }
-    public int getBalls() { return balls; }
+    public Player getBatter1() {
+        return batter1;
+    }
+
+    public Player getBatter2() {
+        return batter2;
+    }
+
+    public int getRuns() {
+        return runs;
+    }
+
+    public int getBalls() {
+        return balls;
+    }
+
+    public double getRunRate() {
+        if (balls == 0) {
+            return 0.0;
+        }
+        return (runs * 6.0) / balls;
+    }
 
     @Override
     public String toString() {
-        return "Partnership (" + batter1.getName() + " & " + batter2.getName() + "): "
-                + runs + " runs (" + balls + " balls)";
+        String name1 = (batter1 != null) ? batter1.getName() : "N/A";
+        String name2 = (batter2 != null) ? batter2.getName() : "N/A";
+        return name1 + " & " + name2 + " - " + runs + " runs (" + balls + " balls)";
     }
 }
