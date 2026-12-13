@@ -1,5 +1,5 @@
 public class Batsman extends Player {
-    private String battingStyle; 
+    private String battingStyle;
     private int fours;
     private int sixes;
 
@@ -8,6 +8,11 @@ public class Batsman extends Player {
         this.battingStyle = battingStyle;
         this.fours = 0;
         this.sixes = 0;
+    }
+
+    @Override
+    public String getRole() {
+        return "Batsman";
     }
 
     @Override
@@ -20,18 +25,15 @@ public class Batsman extends Player {
         }
     }
 
-    public String getBattingStyle() { return battingStyle; }
-    public int getFours() { return fours; }
-    public int getSixes() { return sixes; }
-
-    @Override
-    public String getRole() {
-        return "Batsman (" + battingStyle + ")";
+    public String getBattingStyle() {
+        return battingStyle;
     }
 
-    @Override
-    public String toString() {
-        return getName() + " [" + getRole() + "] - " + getRunsScored()
-                + " (" + getBallsFaced() + ") | 4s: " + fours + ", 6s: " + sixes;
+    public int getFours() {
+        return fours;
+    }
+
+    public int getSixes() {
+        return sixes;
     }
 }
