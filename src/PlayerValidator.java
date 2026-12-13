@@ -29,6 +29,17 @@ public class PlayerValidator {
         return r.equals("BATSMAN") || r.equals("BOWLER") || r.equals("ALL-ROUNDER") || r.equals("ALLROUNDER") || r.equals("WICKETKEEPER") || r.equals("WICKET-KEEPER");
     }
 
+    public static int parseRuns(String input) {
+        if (input == null || input.trim().isEmpty()) {
+            throw new IllegalArgumentException("Runs input cannot be empty.");
+        }
+        int runs = Integer.parseInt(input.trim());
+        if (runs < 0 || runs > 6) {
+            throw new IllegalArgumentException("Runs must be between 0 and 6.");
+        }
+        return runs;
+    }
+
     public static void validatePlayer(String name, int age, int jerseyNumber, String role) throws InvalidInputException {
         if (!isValidName(name)) {
             throw new InvalidInputException("Player Name", String.valueOf(name));
