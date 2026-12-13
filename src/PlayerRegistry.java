@@ -1,50 +1,78 @@
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.TreeSet;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class PlayerRegistry {
-    private HashSet<Player> registeredPlayers;
-    private TreeSet<String> sortedNames;
+    private List<Player> players;
+    private Map<String, Player> playersById;
 
     public PlayerRegistry() {
-        this.registeredPlayers = new HashSet<>();
-        this.sortedNames = new TreeSet<>();
+        this.players = new ArrayList<>();
+        this.playersById = new HashMap<>();
     }
 
     public boolean registerPlayer(Player player) {
-        for (Player p : registeredPlayers) {
-            if (p.getName().equalsIgnoreCase(player.getName())) {
-                return false;
-            }
+        if (player == null) {
+            return false;
         }
-        registeredPlayers.add(player);
-        sortedNames.add(player.getName());
+        String key = String.valueOf(player.getPlayerId());
+        if (playersById.containsKey(key)) {
+            return false;
+        }
+        players.add(player);
+        playersById.put(key, player);
         return true;
     }
 
-    public boolean removePlayerById(int playerId) {
-        Iterator<Player> it = registeredPlayers.iterator();
-        while (it.hasNext()) {
-            Player p = it.next();
-            if (p.getPlayerId() == playerId) {
-                sortedNames.remove(p.getName());
-                it.remove();
-                return true;
-            }
+    public Player findById(String playerId) {
+        if (playerId == null) {
+            return null;
         }
-        return false;
+        return playersById.get(playerId);
     }
 
-    public Player findPlayerByName(String name) {
-        for (Player p : registeredPlayers) {
-            if (p.getName().equalsIgnoreCase(name)) {
+    public Player findByName(String name) {
+        if (name == null) {
+            return null;
+        }
+        for (int i = 0; i < players.size(); i++) {
+            Player p = players.get(i);
+            if (p.getName().equalsIgnoreCase(name.trim())) {
                 return p;
             }
         }
         return null;
     }
 
-    public HashSet<Player> getAllPlayers() { return registeredPlayers; }
-    public TreeSet<String> getSortedNames() { return sortedNames; }
-    public int getTotalRegistered() { return registeredPlayers.size(); }
+    public List<Player> getPlayersByRole(String role) {
+        List<Player> result = new ArrayList<>();
+        if (role == null) {
+            return result;
+        }
+        for (int i = 0; i < players.size(); i++) {
+            Player p = players.get(i);
+            if (p.getRole().equalsIgnoreCase(role.trim())) {
+                result.add(p);
+            }
+        }
+        return result;
+    }
+
+    public boolean removePlayerById(String playerId) {
+        Player removed = playersById.remove(playerId);
+        if (removed != null) {
+            players.remove(removed);
+            return true;
+        }
+        return false;
+    }
+
+    public List<Player> getAllPlayers() {
+        return new ArrayList<>(players);
+    }
+
+    public int getTotalRegisteredCount() {
+        return players.size();
+    }
 }

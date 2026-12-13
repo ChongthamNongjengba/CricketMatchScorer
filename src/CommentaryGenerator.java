@@ -1,35 +1,38 @@
 public class CommentaryGenerator {
-
-    public String generateBallCommentary(int overNumber, int ballInOver, Player batsman, Player bowler, Ball ball) {
-        StringBuilder sb = new StringBuilder();
-        sb.append(overNumber).append(".").append(ballInOver).append(" ");
-        sb.append(bowler.getName()).append(" to ").append(batsman.getName()).append(", ");
-
-        if (ball.isWicket()) {
-            sb.append("OUT! Big breakthrough for ").append(bowler.getName()).append("!");
-        } else if (ball.getExtraType() == ExtraType.WIDE) {
-            sb.append("WIDE ball! ").append(ball.getRuns()).append(" extra run(s) added.");
-        } else if (ball.getExtraType() == ExtraType.NO_BALL) {
-            sb.append("NO BALL! Free hit coming up, ").append(ball.getRuns()).append(" run(s) scored.");
-        } else if (ball.getRuns() == 6) {
-            sb.append("SIX! Massive hit straight into the stands by ").append(batsman.getName()).append("!");
-        } else if (ball.getRuns() == 4) {
-            sb.append("FOUR! Cracked through the gap for a boundary!");
-        } else if (ball.getRuns() == 0) {
-            sb.append("no run, solid defense.");
+    public static String generateRunCommentary(String batsmanName, String bowlerName, int runs) {
+        if (runs == 0) {
+            return bowlerName + " to " + batsmanName + " — dot ball, cleanly defended.";
+        } else if (runs == 1) {
+            return batsmanName + " nudges " + bowlerName + " into the gap for a quick single.";
+        } else if (runs == 2) {
+            return "Good running! " + batsmanName + " picks up two runs off " + bowlerName + ".";
+        } else if (runs == 3) {
+            return "Chased down near the boundary — " + batsmanName + " comes back for three.";
+        } else if (runs == 4) {
+            return "FOUR! Cracking shot by " + batsmanName + " off " + bowlerName + ", races to the fence!";
+        } else if (runs == 6) {
+            return "SIX! Huge hit from " + batsmanName + " off " + bowlerName + ", straight into the stands!";
         } else {
-            sb.append(ball.getRuns()).append(" run(s) taken.");
+            return batsmanName + " scores " + runs + " runs off " + bowlerName + ".";
         }
-
-        return sb.toString();
     }
 
-    public String checkMilestone(Player batsman) {
-        int runs = batsman.getRunsScored();
-        if (runs >= 100 && runs < 106) {
-            return "MILESTONE: " + batsman.getName() + " reaches a brilliant CENTURY!";
-        } else if (runs >= 50 && runs < 56) {
-            return "MILESTONE: " + batsman.getName() + " brings up a well-made HALF-CENTURY!";
+    public static String generateExtraCommentary(String bowlerName, ExtraType extraType, int runs) {
+        String type = extraType != null ? String.valueOf(extraType) : "EXTRA";
+        return "Extra delivery by " + bowlerName + " (" + type + ") — " + runs + " run(s) added.";
+    }
+
+    public static String generateWicketCommentary(String batsmanName, String bowlerName, WicketType wicketType) {
+        String type = wicketType != null ? String.valueOf(wicketType) : "OUT";
+        return "WICKET! " + batsmanName + " is out (" + type + ") off " + bowlerName + "!";
+    }
+
+    public static String generateMilestoneCommentary(String batsmanName, int runsScored) {
+        if (runsScored >= 100 && runsScored < 106) {
+            return "CENTURY! " + batsmanName + " raises the bat for a brilliant 100!";
+        }
+        if (runsScored >= 50 && runsScored < 56) {
+            return "HALF-CENTURY! " + batsmanName + " brings up a well-made 50!";
         }
         return "";
     }
